@@ -8,10 +8,12 @@ export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
       { title: "Projects — Farm 360 Ltd" },
-      { name: "description", content: "Structured agricultural development projects under management across Africa." },
-      { property: "og:title", content: "Projects — Farm 360 Ltd" },
-      { property: "og:description", content: "Structured agricultural development projects under management across Africa." },
+      { name: "description", content: "Active agricultural development projects under management by Farm 360 — verified land, plantations, and operational infrastructure across Africa." },
+      { property: "og:title", content: "Active Agricultural Projects — Farm 360" },
+      { property: "og:description", content: "Structured, reportable agricultural development assets currently under management across Africa." },
+      { property: "og:url", content: "https://farm360-asset-hub.lovable.app/projects" },
     ],
+    links: [{ rel: "canonical", href: "https://farm360-asset-hub.lovable.app/projects" }],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(projectsQuery),
   component: Projects,
@@ -50,7 +52,8 @@ function Projects() {
 
       <section>
         <div className="mx-auto max-w-7xl px-6 py-16">
-          <ul className="divide-y divide-rule border-y border-rule">
+          <h2 className="eyebrow">Portfolio</h2>
+          <ul className="mt-6 divide-y divide-rule border-y border-rule">
             {projects.map((p) => (
               <li key={p.id}>
                 <Link

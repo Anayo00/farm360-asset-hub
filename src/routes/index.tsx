@@ -7,19 +7,21 @@ import { formatNumber } from "@/lib/format";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Farm 360 Ltd — Building Africa's Next Generation of Agricultural Assets" },
+      { title: "Farm 360 Ltd — Agricultural Asset Development" },
       {
         name: "description",
         content:
-          "We acquire, develop, and manage high-value agricultural assets across Africa — structured land development, plantations, and agribusiness infrastructure.",
+          "Farm 360 acquires, develops, and manages structured agricultural assets across Africa — land, plantations, and agribusiness infrastructure.",
       },
-      { property: "og:title", content: "Farm 360 Ltd" },
+      { property: "og:title", content: "Farm 360 Ltd — Agricultural Asset Development" },
       {
         property: "og:description",
         content:
-          "Structured agricultural development as an institutional asset class across Africa.",
+          "Structured agricultural development as an institutional asset class across Africa, operated from Lagos, Nigeria.",
       },
+      { property: "og:url", content: "https://farm360-asset-hub.lovable.app/" },
     ],
+    links: [{ rel: "canonical", href: "https://farm360-asset-hub.lovable.app/" }],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(homeQuery),
   component: Home,

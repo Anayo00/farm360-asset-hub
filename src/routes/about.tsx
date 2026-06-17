@@ -4,11 +4,13 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Farm 360 Ltd" },
-      { name: "description", content: "Farm 360 structures agricultural development as a formal asset class across Africa." },
-      { property: "og:title", content: "About — Farm 360 Ltd" },
-      { property: "og:description", content: "Agricultural asset development model and operating philosophy." },
+      { title: "About Farm 360 — Agricultural Asset Developer" },
+      { name: "description", content: "Farm 360 Ltd structures agricultural development across Africa as a formal asset class, operated from Lagos, Nigeria with transparent field reporting." },
+      { property: "og:title", content: "About Farm 360 — Agricultural Asset Developer" },
+      { property: "og:description", content: "Our mandate and operating principles for structured agricultural asset development across Africa." },
+      { property: "og:url", content: "https://farm360-asset-hub.lovable.app/about" },
     ],
+    links: [{ rel: "canonical", href: "https://farm360-asset-hub.lovable.app/about" }],
   }),
   component: About,
 });
@@ -28,7 +30,7 @@ function About() {
       <section className="border-b border-rule bg-bone/40">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="eyebrow">Our Mandate</p>
+            <h2 className="eyebrow">Our Mandate</h2>
           </div>
           <div className="lg:col-span-8 space-y-6 text-base leading-relaxed text-foreground/90">
             <p>
@@ -43,7 +45,7 @@ function About() {
 
       <section className="border-b border-rule">
         <div className="mx-auto max-w-7xl px-6 py-20">
-          <p className="eyebrow">Operating Principles</p>
+          <h2 className="eyebrow">Operating Principles</h2>
           <div className="mt-8 grid gap-px bg-rule md:grid-cols-3">
             {[
               ["Asset, not activity", "Every position is structured as a physical, recordable asset with a documented operating system."],

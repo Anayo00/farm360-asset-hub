@@ -7,10 +7,12 @@ export const Route = createFileRoute("/media")({
   head: () => ({
     meta: [
       { title: "Media Center — Farm 360 Ltd" },
-      { name: "description", content: "Drone footage, on-site photography, and project visuals from Farm 360 assets." },
+      { name: "description", content: "Drone footage, on-site photography, and verified project visuals from Farm 360 agricultural development sites across Africa." },
       { property: "og:title", content: "Media Center — Farm 360 Ltd" },
-      { property: "og:description", content: "Drone, photo, and video assets from Farm 360 sites." },
+      { property: "og:description", content: "Drone, photo, and video assets from Farm 360 agricultural sites." },
+      { property: "og:url", content: "https://farm360-asset-hub.lovable.app/media" },
     ],
+    links: [{ rel: "canonical", href: "https://farm360-asset-hub.lovable.app/media" }],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(mediaQuery),
   component: Media,

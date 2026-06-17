@@ -1,0 +1,16 @@
+# Farm 360 Ltd
+
+> Farm 360 Ltd acquires, develops, and manages structured agricultural assets across Africa — land, plantations, and agribusiness infrastructure — operated as an institutional asset class.
+
+Farm 360 is a Nigeria-based agricultural asset development company. We treat each project as a discrete, reportable asset: verified-title land, long-cycle production systems, and operational infrastructure with transparent monthly field reporting.
+
+## Pages
+
+- [Home](/): Overview of Farm 360's agricultural asset development model.
+- [About](/about): Our mandate and operating principles.
+- [Investment Model](/investment-model): Asset framework and project lifecycle.
+- [Projects](/projects): Active structured agricultural development projects.
+- [Insights & Reports](/insights): Research and portfolio reporting.
+- [Agricultural Asset Returns in West Africa](/insights/farmland-returns): Valuation framework comparing farmland against traditional asset classes.
+- [Media Center](/media): Drone footage, site photography, and project visuals.
+- [Contact](/contact): Investor inquiries, partnership requests, land offers.

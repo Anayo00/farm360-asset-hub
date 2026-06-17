@@ -26,12 +26,49 @@ const projectQuery = (slug: string) =>
 
 export const Route = createFileRoute("/projects/$slug")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(projectQuery(params.slug)),
-  head: ({ params }) => ({
-    meta: [
-      { title: `Project — Farm 360 Ltd` },
-      { name: "description", content: `Farm 360 development project: ${params.slug}` },
-    ],
-  }),
+  head: ({ params, loaderData }) => {
+    const p = (loaderData as { project?: { name?: string; location?: string; country?: string; objective?: string; size_acres?: number; cover_image_url?: string | null } } | undefined)?.project;
+    const name = p?.name ?? "Project";
+    const where = [p?.location, p?.country].filter(Boolean).join(", ");
+    const descBase =
+      p?.objective?.trim() ||
+      `${name} is a structured agricultural development asset under management by Farm 360${where ? ` in ${where}` : ""}.`;
+    const description = (descBase.length < 80
+      ? `${descBase} ${p?.size_acres ? `${p.size_acres} acres under development.` : ""} Verified land, managed agronomy, monthly field reporting.`
+      : descBase
+    ).slice(0, 158);
+    const url = `https://farm360-asset-hub.lovable.app/projects/${params.slug}`;
+    return {
+      meta: [
+        { title: `${name} — Farm 360 Project` },
+        { name: "description", content: description },
+        { property: "og:title", content: `${name} — Farm 360 Project` },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "article" },
+        { property: "og:url", content: url },
+        ...(p?.cover_image_url ? [{ property: "og:image", content: p.cover_image_url }] : []),
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: p
+        ? [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Place",
+                name,
+                description,
+                url,
+                ...(p.cover_image_url ? { image: p.cover_image_url } : {}),
+                address: where
+                  ? { "@type": "PostalAddress", addressLocality: p.location, addressCountry: p.country ?? "NG" }
+                  : undefined,
+              }),
+            },
+          ]
+        : undefined,
+    };
+  },
   component: ProjectDetail,
   errorComponent: ({ error }) => <SiteLayout><div className="p-12">Failed to load: {error.message}</div></SiteLayout>,
   notFoundComponent: () => (
