@@ -5,10 +5,12 @@ export const Route = createFileRoute("/investment-model")({
   head: () => ({
     meta: [
       { title: "Investment Model — Farm 360 Ltd" },
-      { name: "description", content: "How Farm 360 structures agricultural development as an institutional asset class." },
+      { name: "description", content: "Farm 360's asset framework: how we structure land, production systems, and infrastructure into transparent, reportable agricultural assets." },
       { property: "og:title", content: "Investment Model — Farm 360 Ltd" },
-      { property: "og:description", content: "Structured agricultural asset development framework." },
+      { property: "og:description", content: "Asset framework and project lifecycle for structured agricultural development across Africa." },
+      { property: "og:url", content: "https://farm360-asset-hub.lovable.app/investment-model" },
     ],
+    links: [{ rel: "canonical", href: "https://farm360-asset-hub.lovable.app/investment-model" }],
   }),
   component: InvestmentModel,
 });
@@ -30,7 +32,7 @@ function InvestmentModel() {
 
       <section className="border-b border-rule bg-ink text-bone">
         <div className="mx-auto max-w-7xl px-6 py-16">
-          <p className="eyebrow !text-bone/50">Asset Framework</p>
+          <h2 className="eyebrow !text-bone/50">Asset Framework</h2>
           <div className="mt-8 grid gap-px bg-bone/15 md:grid-cols-3">
             {[
               ["Land", "Verified-title agricultural land secured as the foundational asset."],
@@ -48,7 +50,7 @@ function InvestmentModel() {
 
       <section className="border-b border-rule">
         <div className="mx-auto max-w-7xl px-6 py-20">
-          <p className="eyebrow">Lifecycle</p>
+          <h2 className="eyebrow">Lifecycle</h2>
           <ol className="mt-8 divide-y divide-rule border-y border-rule">
             {[
               ["Identification", "Site sourcing, due diligence, and structuring."],

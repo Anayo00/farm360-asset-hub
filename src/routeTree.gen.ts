@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as MediaRouteImport } from './routes/media'
 import { Route as InvestmentModelRouteImport } from './routes/investment-model'
@@ -28,6 +29,11 @@ import { Route as AuthenticatedAdminLeadsRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminInvestorsRouteImport } from './routes/_authenticated/admin.investors'
 import { Route as AuthenticatedAdminAuditRouteImport } from './routes/_authenticated/admin.audit'
 
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
@@ -131,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/investment-model': typeof InvestmentModelRoute
   '/media': typeof MediaRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/investors': typeof AuthenticatedAdminInvestorsRoute
@@ -150,6 +157,7 @@ export interface FileRoutesByTo {
   '/investment-model': typeof InvestmentModelRoute
   '/media': typeof MediaRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/investors': typeof AuthenticatedAdminInvestorsRoute
@@ -171,6 +179,7 @@ export interface FileRoutesById {
   '/investment-model': typeof InvestmentModelRoute
   '/media': typeof MediaRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/_authenticated/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/_authenticated/admin/investors': typeof AuthenticatedAdminInvestorsRoute
@@ -192,6 +201,7 @@ export interface FileRouteTypes {
     | '/investment-model'
     | '/media'
     | '/projects'
+    | '/sitemap.xml'
     | '/projects/$slug'
     | '/admin/audit'
     | '/admin/investors'
@@ -211,6 +221,7 @@ export interface FileRouteTypes {
     | '/investment-model'
     | '/media'
     | '/projects'
+    | '/sitemap.xml'
     | '/projects/$slug'
     | '/admin/audit'
     | '/admin/investors'
@@ -231,6 +242,7 @@ export interface FileRouteTypes {
     | '/investment-model'
     | '/media'
     | '/projects'
+    | '/sitemap.xml'
     | '/projects/$slug'
     | '/_authenticated/admin/audit'
     | '/_authenticated/admin/investors'
@@ -252,10 +264,18 @@ export interface RootRouteChildren {
   InvestmentModelRoute: typeof InvestmentModelRoute
   MediaRoute: typeof MediaRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects': {
       id: '/projects'
       path: '/projects'
@@ -432,6 +452,7 @@ const rootRouteChildren: RootRouteChildren = {
   InvestmentModelRoute: InvestmentModelRoute,
   MediaRoute: MediaRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

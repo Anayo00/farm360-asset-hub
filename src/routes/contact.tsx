@@ -6,11 +6,13 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Farm 360 Ltd" },
-      { name: "description", content: "Investor inquiries, partnership requests, and land offers for Farm 360 Ltd, Lagos, Nigeria." },
-      { property: "og:title", content: "Contact — Farm 360 Ltd" },
-      { property: "og:description", content: "Investor and partnership inquiries for Farm 360 Ltd, Nigeria." },
+      { title: "Contact Farm 360 — Investor & Partnership Inquiries" },
+      { name: "description", content: "Reach Farm 360 Ltd in Lagos, Nigeria for investor inquiries, partnership requests, land offers, and supervised site visits. Email info@farm360.com." },
+      { property: "og:title", content: "Contact Farm 360 — Investor & Partnership Inquiries" },
+      { property: "og:description", content: "Investor relations, partnerships, and land-offer inquiries for Farm 360 Ltd from our Lagos, Nigeria office." },
+      { property: "og:url", content: "https://farm360-asset-hub.lovable.app/contact" },
     ],
+    links: [{ rel: "canonical", href: "https://farm360-asset-hub.lovable.app/contact" }],
   }),
   component: Contact,
 });

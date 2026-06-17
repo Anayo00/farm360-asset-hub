@@ -77,19 +77,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Farm 360 Ltd — Agricultural Asset Development in Africa" },
-      {
-        name: "description",
-        content:
-          "Farm 360 Ltd acquires, develops, and manages structured agricultural assets across Africa — land, plantations, and agribusiness infrastructure.",
-      },
-      { property: "og:title", content: "Farm 360 Ltd — Agricultural Asset Development" },
-      {
-        property: "og:description",
-        content:
-          "Structured agricultural development as an institutional asset class across Africa.",
-      },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Farm 360 Ltd" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -99,6 +88,32 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              name: "Farm 360 Ltd",
+              url: "https://farm360-asset-hub.lovable.app",
+              email: "info@farm360.com",
+              address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
+              sameAs: [
+                "https://www.facebook.com/share/197sLYcCUm/",
+                "https://wa.me/message/T6VO2MIFOOJ6L1",
+              ],
+            },
+            {
+              "@type": "WebSite",
+              name: "Farm 360 Ltd",
+              url: "https://farm360-asset-hub.lovable.app",
+            },
+          ],
+        }),
       },
     ],
   }),

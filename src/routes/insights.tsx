@@ -8,10 +8,12 @@ export const Route = createFileRoute("/insights")({
   head: () => ({
     meta: [
       { title: "Insights & Reports — Farm 360 Ltd" },
-      { name: "description", content: "Research, analysis, and reports on structured agricultural development in Africa." },
+      { name: "description", content: "Research, market analysis, and portfolio reporting on structured agricultural asset development across Africa from Farm 360." },
       { property: "og:title", content: "Insights & Reports — Farm 360 Ltd" },
-      { property: "og:description", content: "Research and analysis on structured agricultural development." },
+      { property: "og:description", content: "Research and quarterly reporting on agricultural assets across Africa." },
+      { property: "og:url", content: "https://farm360-asset-hub.lovable.app/insights" },
     ],
+    links: [{ rel: "canonical", href: "https://farm360-asset-hub.lovable.app/insights" }],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(insightsQuery),
   component: Insights,
