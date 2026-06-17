@@ -5,6 +5,7 @@ import { AdminShell } from "@/components/admin/AdminShell";
 import { supabase } from "@/integrations/supabase/client";
 import { formatNumber, statusLabel } from "@/lib/format";
 import { uploadToMedia } from "@/lib/upload";
+import { logAudit } from "@/lib/audit";
 
 export const Route = createFileRoute("/_authenticated/admin/projects")({
   loader: ({ context }) => context.queryClient.ensureQueryData(q),
@@ -78,6 +79,7 @@ function AdminProjects() {
       : await supabase.from("projects").insert(row);
     setSaving(false);
     if (res.error) { setErr(res.error.message); return; }
+    await logAudit(editing.id ? "project.update" : "project.create", "project", editing.id ?? null, `${editing.id ? "Updated" : "Created"} ${row.name}`, { slug: row.slug });
     setEditing(null);
     qc.invalidateQueries({ queryKey: ["admin-projects"] });
   }
@@ -105,8 +107,10 @@ function AdminProjects() {
   }
 
   async function remove(id: string) {
+    const p = projects.find((x) => x.id === id);
     if (!confirm("Delete this project? This cannot be undone.")) return;
     await supabase.from("projects").delete().eq("id", id);
+    await logAudit("project.delete", "project", id, `Deleted ${p?.name ?? "project"}`);
     qc.invalidateQueries({ queryKey: ["admin-projects"] });
   }
 
