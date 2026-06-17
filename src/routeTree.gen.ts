@@ -20,6 +20,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
+import { Route as InsightsFarmlandReturnsRouteImport } from './routes/insights.farmland-returns'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminUpdatesRouteImport } from './routes/_authenticated/admin.updates'
 import { Route as AuthenticatedAdminReportsRouteImport } from './routes/_authenticated/admin.reports'
@@ -83,6 +84,11 @@ const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ProjectsRoute,
 } as any)
+const InsightsFarmlandReturnsRoute = InsightsFarmlandReturnsRouteImport.update({
+  id: '/farmland-returns',
+  path: '/farmland-returns',
+  getParentRoute: () => InsightsRoute,
+} as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/admin/',
   path: '/admin/',
@@ -133,11 +139,12 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
-  '/insights': typeof InsightsRoute
+  '/insights': typeof InsightsRouteWithChildren
   '/investment-model': typeof InvestmentModelRoute
   '/media': typeof MediaRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/insights/farmland-returns': typeof InsightsFarmlandReturnsRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/investors': typeof AuthenticatedAdminInvestorsRoute
@@ -153,11 +160,12 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
-  '/insights': typeof InsightsRoute
+  '/insights': typeof InsightsRouteWithChildren
   '/investment-model': typeof InvestmentModelRoute
   '/media': typeof MediaRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/insights/farmland-returns': typeof InsightsFarmlandReturnsRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/investors': typeof AuthenticatedAdminInvestorsRoute
@@ -175,11 +183,12 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
-  '/insights': typeof InsightsRoute
+  '/insights': typeof InsightsRouteWithChildren
   '/investment-model': typeof InvestmentModelRoute
   '/media': typeof MediaRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/insights/farmland-returns': typeof InsightsFarmlandReturnsRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/_authenticated/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/_authenticated/admin/investors': typeof AuthenticatedAdminInvestorsRoute
@@ -202,6 +211,7 @@ export interface FileRouteTypes {
     | '/media'
     | '/projects'
     | '/sitemap.xml'
+    | '/insights/farmland-returns'
     | '/projects/$slug'
     | '/admin/audit'
     | '/admin/investors'
@@ -222,6 +232,7 @@ export interface FileRouteTypes {
     | '/media'
     | '/projects'
     | '/sitemap.xml'
+    | '/insights/farmland-returns'
     | '/projects/$slug'
     | '/admin/audit'
     | '/admin/investors'
@@ -243,6 +254,7 @@ export interface FileRouteTypes {
     | '/media'
     | '/projects'
     | '/sitemap.xml'
+    | '/insights/farmland-returns'
     | '/projects/$slug'
     | '/_authenticated/admin/audit'
     | '/_authenticated/admin/investors'
@@ -260,7 +272,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
-  InsightsRoute: typeof InsightsRoute
+  InsightsRoute: typeof InsightsRouteWithChildren
   InvestmentModelRoute: typeof InvestmentModelRoute
   MediaRoute: typeof MediaRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
@@ -346,6 +358,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsSlugRouteImport
       parentRoute: typeof ProjectsRoute
     }
+    '/insights/farmland-returns': {
+      id: '/insights/farmland-returns'
+      path: '/farmland-returns'
+      fullPath: '/insights/farmland-returns'
+      preLoaderRoute: typeof InsightsFarmlandReturnsRouteImport
+      parentRoute: typeof InsightsRoute
+    }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
       path: '/admin'
@@ -430,6 +449,18 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface InsightsRouteChildren {
+  InsightsFarmlandReturnsRoute: typeof InsightsFarmlandReturnsRoute
+}
+
+const InsightsRouteChildren: InsightsRouteChildren = {
+  InsightsFarmlandReturnsRoute: InsightsFarmlandReturnsRoute,
+}
+
+const InsightsRouteWithChildren = InsightsRoute._addFileChildren(
+  InsightsRouteChildren,
+)
+
 interface ProjectsRouteChildren {
   ProjectsSlugRoute: typeof ProjectsSlugRoute
 }
@@ -448,7 +479,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
-  InsightsRoute: InsightsRoute,
+  InsightsRoute: InsightsRouteWithChildren,
   InvestmentModelRoute: InvestmentModelRoute,
   MediaRoute: MediaRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
