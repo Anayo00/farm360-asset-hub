@@ -113,13 +113,8 @@ function AdminMedia() {
         {data.media.map((m) => (
           <article key={m.id} className="group relative border border-rule bg-background">
             <div className="aspect-[4/3] overflow-hidden bg-bone/40">
-              {m.type === "image" && <img src={m.url} alt={m.caption ?? ""} className="h-full w-full object-cover" />}
+              {(m.type === "image" || m.type === "drone") && <img src={m.url} alt={m.caption ?? ""} className="h-full w-full object-cover" />}
               {m.type === "video" && <video src={m.url} controls className="h-full w-full object-cover" />}
-              {m.type === "document" && (
-                <a href={m.url} target="_blank" rel="noreferrer" className="flex h-full w-full items-center justify-center font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
-                  View document ↗
-                </a>
-              )}
             </div>
             <div className="flex items-start justify-between gap-3 p-3">
               <div className="min-w-0">
