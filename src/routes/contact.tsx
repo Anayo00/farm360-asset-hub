@@ -84,6 +84,22 @@ function Contact() {
                 <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Investor Relations</dt>
                 <dd className="mt-1"><a href="mailto:info@farm360.com" className="text-forest hover:underline">info@farm360.com</a></dd>
               </div>
+              <div>
+                <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">WhatsApp</dt>
+                <dd className="mt-1">
+                  <a href="https://wa.me/message/T6VO2MIFOOJ6L1" target="_blank" rel="noopener noreferrer" className="text-forest hover:underline">
+                    Message us on WhatsApp →
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Facebook</dt>
+                <dd className="mt-1">
+                  <a href="https://www.facebook.com/share/197sLYcCUm/" target="_blank" rel="noopener noreferrer" className="text-forest hover:underline">
+                    facebook.com/farm360 →
+                  </a>
+                </dd>
+              </div>
             </dl>
             <div className="hairline mt-10 pt-6">
               <p className="text-xs text-muted-foreground">
