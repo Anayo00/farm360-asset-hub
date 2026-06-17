@@ -10,6 +10,8 @@ const NAV: ReadonlyArray<{ to: string; label: string; exact?: boolean }> = [
   { to: "/admin/media", label: "Media" },
   { to: "/admin/leads", label: "Leads Pipeline" },
   { to: "/admin/investors", label: "Investors" },
+  { to: "/admin/reports", label: "Reports" },
+  { to: "/admin/audit", label: "Audit Log" },
 ];
 
 export function AdminShell({ children }: { children: ReactNode }) {
@@ -31,13 +33,13 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-6">
           <div className="flex items-center gap-3">
             <Link to="/" className="flex items-center gap-2">
-              <span className="flex h-6 w-6 items-center justify-center bg-ink text-bone font-display text-[12px] font-semibold">F</span>
+              <span className="flex h-6 w-6 items-center justify-center bg-forest text-bone font-display text-[12px] font-semibold">F</span>
               <span className="font-display text-sm font-semibold text-ink">Farm 360 · Operator</span>
             </Link>
           </div>
           <div className="flex items-center gap-4">
             <span className="hidden font-mono text-[11px] text-muted-foreground sm:inline">{email}</span>
-            <button onClick={signOut} className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground hover:text-ink">
+            <button onClick={signOut} className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground hover:text-forest">
               Sign out
             </button>
           </div>
@@ -51,8 +53,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 key={n.to}
                 to={n.to}
                 activeOptions={{ exact: n.exact }}
-                className="block border-l-2 border-transparent px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground hover:text-ink"
-                activeProps={{ className: "block border-l-2 border-ink bg-background px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ink" }}
+                className="block border-l-2 border-transparent px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground hover:text-forest"
+                activeProps={{ className: "block border-l-2 border-forest bg-background px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-forest" }}
               >
                 {n.label}
               </Link>
