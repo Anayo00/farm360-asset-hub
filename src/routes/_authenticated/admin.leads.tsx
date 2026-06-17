@@ -62,7 +62,7 @@ function AdminLeads() {
       if (reason === null) return;
       patch.closed_reason = reason || "Marked closed";
     }
-    const { error } = await supabase.from("leads").update(patch).eq("id", l.id);
+    const { error } = await supabase.from("leads").update(patch as never).eq("id", l.id);
     if (error) {
       setMoveErr(error.message);
       setTimeout(() => setMoveErr(null), 4000);
@@ -80,7 +80,7 @@ function AdminLeads() {
   }
 
   async function saveDetails(l: Lead, patch: Partial<Lead>) {
-    const { error } = await supabase.from("leads").update(patch).eq("id", l.id);
+    const { error } = await supabase.from("leads").update(patch as never).eq("id", l.id);
     if (error) { alert(error.message); return; }
     await logAudit("lead.update", "lead", l.id, `Updated ${l.name}`, patch as Record<string, unknown>);
     qc.invalidateQueries({ queryKey: ["admin-leads"] });

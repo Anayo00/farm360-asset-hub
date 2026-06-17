@@ -24,7 +24,7 @@ export async function logAudit(
       entity_type,
       entity_id,
       summary,
-      metadata,
+      metadata: metadata as never,
     });
   } catch (e) {
     // never block the UI on audit failures
