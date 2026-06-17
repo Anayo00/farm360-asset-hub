@@ -19,8 +19,8 @@ export async function uploadToMedia(file: File, folder = "uploads"): Promise<str
   return data.signedUrl;
 }
 
-export function mediaTypeFromFile(f: File): "image" | "video" | "document" {
-  if (f.type.startsWith("image/")) return "image";
+export function mediaTypeFromFile(f: File): "image" | "video" | "drone" {
   if (f.type.startsWith("video/")) return "video";
-  return "document";
+  return "image";
 }
+
