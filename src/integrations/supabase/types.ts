@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      audit_logs: {
+        Row: {
+          action: string
+          actor_email: string | null
+          actor_id: string | null
+          created_at: string
+          entity_id: string | null
+          entity_type: string
+          id: string
+          metadata: Json
+          summary: string | null
+        }
+        Insert: {
+          action: string
+          actor_email?: string | null
+          actor_id?: string | null
+          created_at?: string
+          entity_id?: string | null
+          entity_type: string
+          id?: string
+          metadata?: Json
+          summary?: string | null
+        }
+        Update: {
+          action?: string
+          actor_email?: string | null
+          actor_id?: string | null
+          created_at?: string
+          entity_id?: string | null
+          entity_type?: string
+          id?: string
+          metadata?: Json
+          summary?: string | null
+        }
+        Relationships: []
+      }
       insights: {
         Row: {
           body: string | null
@@ -105,35 +141,50 @@ export type Database = {
       }
       leads: {
         Row: {
+          assigned_to: string | null
+          closed_reason: string | null
           created_at: string
           email: string
           id: string
+          last_contacted_at: string | null
           message: string | null
           name: string
+          notes: string | null
           organization: string | null
           phone: string | null
+          priority: string
           status: Database["public"]["Enums"]["lead_status"]
           type: Database["public"]["Enums"]["lead_type"]
         }
         Insert: {
+          assigned_to?: string | null
+          closed_reason?: string | null
           created_at?: string
           email: string
           id?: string
+          last_contacted_at?: string | null
           message?: string | null
           name: string
+          notes?: string | null
           organization?: string | null
           phone?: string | null
+          priority?: string
           status?: Database["public"]["Enums"]["lead_status"]
           type?: Database["public"]["Enums"]["lead_type"]
         }
         Update: {
+          assigned_to?: string | null
+          closed_reason?: string | null
           created_at?: string
           email?: string
           id?: string
+          last_contacted_at?: string | null
           message?: string | null
           name?: string
+          notes?: string | null
           organization?: string | null
           phone?: string | null
+          priority?: string
           status?: Database["public"]["Enums"]["lead_status"]
           type?: Database["public"]["Enums"]["lead_type"]
         }
@@ -300,30 +351,42 @@ export type Database = {
         Row: {
           created_at: string
           id: string
+          is_public: boolean
           pdf_url: string | null
           period: string | null
+          period_label: string | null
           project_id: string | null
           published_at: string
+          sent_at: string | null
+          sent_to_count: number
           summary: string | null
           title: string
         }
         Insert: {
           created_at?: string
           id?: string
+          is_public?: boolean
           pdf_url?: string | null
           period?: string | null
+          period_label?: string | null
           project_id?: string | null
           published_at?: string
+          sent_at?: string | null
+          sent_to_count?: number
           summary?: string | null
           title: string
         }
         Update: {
           created_at?: string
           id?: string
+          is_public?: boolean
           pdf_url?: string | null
           period?: string | null
+          period_label?: string | null
           project_id?: string | null
           published_at?: string
+          sent_at?: string | null
+          sent_to_count?: number
           summary?: string | null
           title?: string
         }
