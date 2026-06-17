@@ -54,8 +54,7 @@ function Media() {
                 <figcaption className="flex items-center justify-between px-4 py-3">
                   <div>
                     <p className="text-sm font-medium text-ink">{m.caption}</p>
-                    {/* @ts-expect-error joined */}
-                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">{m.projects?.name}</p>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">{(m as { projects?: { name?: string } }).projects?.name}</p>
                   </div>
                   <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{m.type}</span>
                 </figcaption>
