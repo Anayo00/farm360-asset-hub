@@ -7,9 +7,9 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact — Farm 360 Ltd" },
-      { name: "description", content: "Investor inquiries, partnership requests, and land offers for Farm 360 Ltd." },
+      { name: "description", content: "Investor inquiries, partnership requests, and land offers for Farm 360 Ltd, Lagos, Nigeria." },
       { property: "og:title", content: "Contact — Farm 360 Ltd" },
-      { property: "og:description", content: "Investor and partnership inquiries for Farm 360." },
+      { property: "og:description", content: "Investor and partnership inquiries for Farm 360 Ltd, Nigeria." },
     ],
   }),
   component: Contact,
@@ -53,10 +53,13 @@ function Contact() {
     <SiteLayout>
       <section className="border-b border-rule">
         <div className="mx-auto max-w-7xl px-6 py-20">
-          <p className="eyebrow">Contact</p>
+          <p className="eyebrow gold-rule">Contact</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-tight text-ink sm:text-6xl">
             Investor, partnership, and land offer inquiries.
           </h1>
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground">
+            We respond to qualified institutional and partnership inquiries within five business days from our Lagos office.
+          </p>
         </div>
       </section>
 
@@ -66,21 +69,25 @@ function Contact() {
             <p className="eyebrow">Direct</p>
             <dl className="mt-4 space-y-5 text-sm">
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Office</dt>
-                <dd className="mt-1 text-ink">Nairobi, Kenya</dd>
+                <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Head Office</dt>
+                <dd className="mt-1 text-ink">Lagos, Nigeria</dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">General</dt>
+                <dd className="mt-1"><a href="mailto:info@farm360.com" className="text-forest hover:underline">info@farm360.com</a></dd>
               </div>
               <div>
                 <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Partnerships</dt>
-                <dd className="mt-1 text-ink">partnerships@farm360.africa</dd>
+                <dd className="mt-1"><a href="mailto:info@farm360.com" className="text-forest hover:underline">info@farm360.com</a></dd>
               </div>
               <div>
                 <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Investor Relations</dt>
-                <dd className="mt-1 text-ink">ir@farm360.africa</dd>
+                <dd className="mt-1"><a href="mailto:info@farm360.com" className="text-forest hover:underline">info@farm360.com</a></dd>
               </div>
             </dl>
             <div className="hairline mt-10 pt-6">
               <p className="text-xs text-muted-foreground">
-                Submissions are reviewed by our partnerships team. We respond to qualified inquiries within five business days.
+                Submissions are routed to our partnerships team and acknowledged within five business days. Site visits are available for qualified investors.
               </p>
             </div>
           </aside>
@@ -94,7 +101,7 @@ function Contact() {
                     type="button"
                     key={k}
                     onClick={() => setType(k)}
-                    className={`px-3 py-3 font-mono text-[11px] uppercase tracking-[0.16em] ${type === k ? "bg-ink text-bone" : "bg-background text-ink hover:bg-bone/60"}`}
+                    className={`px-3 py-3 font-mono text-[11px] uppercase tracking-[0.16em] ${type === k ? "bg-forest text-bone" : "bg-background text-ink hover:bg-bone/60"}`}
                   >
                     {k.replace("_", " ")}
                   </button>
@@ -114,18 +121,18 @@ function Contact() {
               <textarea
                 name="message"
                 rows={5}
-                className="mt-2 w-full border border-rule bg-background px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
+                className="mt-2 w-full border border-rule bg-background px-3 py-2 text-sm text-ink focus:border-forest focus:outline-none"
                 placeholder="Tell us about your inquiry..."
               />
             </div>
 
             {status === "error" && <p className="text-sm text-destructive">{errorMsg}</p>}
-            {status === "success" && <p className="text-sm text-sage-deep">Thank you — your inquiry has been submitted.</p>}
+            {status === "success" && <p className="text-sm text-forest">Thank you — your inquiry has been submitted.</p>}
 
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="inline-flex h-11 items-center bg-ink px-6 font-mono text-[11px] uppercase tracking-[0.16em] text-bone disabled:opacity-60"
+              className="inline-flex h-11 items-center bg-forest px-6 font-mono text-[11px] uppercase tracking-[0.16em] text-bone hover:bg-forest-deep disabled:opacity-60"
             >
               {status === "submitting" ? "Submitting…" : "Submit inquiry →"}
             </button>
@@ -144,7 +151,7 @@ function Field({ label, name, type = "text", required }: { label: string; name: 
         name={name}
         type={type}
         required={required}
-        className="mt-2 w-full border border-rule bg-background px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
+        className="mt-2 w-full border border-rule bg-background px-3 py-2 text-sm text-ink focus:border-forest focus:outline-none"
       />
     </div>
   );

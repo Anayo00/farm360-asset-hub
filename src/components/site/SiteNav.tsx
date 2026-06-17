@@ -14,10 +14,10 @@ const NAV = [
 export function SiteNav() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-rule/60 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+    <header className="sticky top-0 z-40 border-b border-rule/70 bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <span className="flex h-7 w-7 items-center justify-center bg-ink text-bone font-display text-[13px] font-semibold tracking-tighter">F</span>
+          <span className="flex h-7 w-7 items-center justify-center bg-forest text-bone font-display text-[13px] font-semibold tracking-tighter">F</span>
           <span className="font-display text-[15px] font-semibold tracking-tight text-ink">
             Farm 360 <span className="text-muted-foreground font-normal">Ltd</span>
           </span>
@@ -28,8 +28,8 @@ export function SiteNav() {
             <Link
               key={n.to}
               to={n.to}
-              className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-ink"
-              activeProps={{ className: "font-mono text-[11px] uppercase tracking-[0.16em] text-ink" }}
+              className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-forest"
+              activeProps={{ className: "font-mono text-[11px] uppercase tracking-[0.16em] text-forest" }}
               activeOptions={{ exact: n.to === "/" }}
             >
               {n.label}
@@ -40,7 +40,7 @@ export function SiteNav() {
         <div className="hidden items-center gap-2 lg:flex">
           <Link
             to="/contact"
-            className="inline-flex h-9 items-center bg-ink px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-bone transition-opacity hover:opacity-90"
+            className="inline-flex h-9 items-center bg-forest px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-bone transition-colors hover:bg-forest-deep"
           >
             Request Partnership
           </Link>
@@ -68,7 +68,7 @@ export function SiteNav() {
                 to={n.to}
                 onClick={() => setOpen(false)}
                 className="py-3 font-mono text-[12px] uppercase tracking-[0.16em] text-muted-foreground"
-                activeProps={{ className: "py-3 font-mono text-[12px] uppercase tracking-[0.16em] text-ink" }}
+                activeProps={{ className: "py-3 font-mono text-[12px] uppercase tracking-[0.16em] text-forest" }}
                 activeOptions={{ exact: n.to === "/" }}
               >
                 {n.label}
@@ -77,7 +77,7 @@ export function SiteNav() {
             <Link
               to="/contact"
               onClick={() => setOpen(false)}
-              className="mt-3 inline-flex h-10 items-center justify-center bg-ink px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-bone"
+              className="mt-3 inline-flex h-10 items-center justify-center bg-forest px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-bone"
             >
               Request Partnership
             </Link>
