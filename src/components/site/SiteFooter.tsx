@@ -18,6 +18,24 @@ export function SiteFooter() {
             <p className="mt-1 text-sm text-bone/85">
               <a href="mailto:info@farm360.com" className="hover:text-gold">info@farm360.com</a>
             </p>
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              <a
+                href="https://wa.me/message/T6VO2MIFOOJ6L1"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center border border-bone/20 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-bone/85 hover:border-gold hover:text-gold"
+              >
+                WhatsApp
+              </a>
+              <a
+                href="https://www.facebook.com/share/197sLYcCUm/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center border border-bone/20 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-bone/85 hover:border-gold hover:text-gold"
+              >
+                Facebook
+              </a>
+            </div>
           </div>
 
           <div className="md:col-span-3">

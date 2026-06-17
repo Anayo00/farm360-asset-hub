@@ -81,6 +81,26 @@ export function SiteNav() {
             >
               Request Partnership
             </Link>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <a
+                href="https://wa.me/message/T6VO2MIFOOJ6L1"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="inline-flex h-10 items-center justify-center border border-rule font-mono text-[11px] uppercase tracking-[0.16em] text-ink"
+              >
+                WhatsApp
+              </a>
+              <a
+                href="https://www.facebook.com/share/197sLYcCUm/"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="inline-flex h-10 items-center justify-center border border-rule font-mono text-[11px] uppercase tracking-[0.16em] text-ink"
+              >
+                Facebook
+              </a>
+            </div>
           </nav>
         </div>
       )}
