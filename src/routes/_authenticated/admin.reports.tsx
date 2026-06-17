@@ -90,7 +90,7 @@ function AdminReports() {
         pdf_url: url,
         month: form.period_label,
         is_public: form.is_public,
-      }).select("id").single();
+      } as never).select("id").single();
 
       if (insert.error) throw insert.error;
 
