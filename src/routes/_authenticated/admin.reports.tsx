@@ -144,7 +144,7 @@ function AdminReports() {
         });
         if (res.ok) sent++;
       }
-      await supabase.from("reports").update({ sent_at: new Date().toISOString(), sent_to_count: sent }).eq("id", r.id);
+      await supabase.from("reports").update({ sent_at: new Date().toISOString(), sent_to_count: sent } as never).eq("id", r.id);
       await logAudit("report.send", "report", r.id, `Sent to ${sent} investors`, { count: sent });
       setEmailStatus({ kind: "ok", msg: `Queued ${sent} email${sent === 1 ? "" : "s"}.` });
       qc.invalidateQueries({ queryKey: ["admin-reports"] });
