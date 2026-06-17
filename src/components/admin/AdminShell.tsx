@@ -3,13 +3,13 @@ import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
-const NAV = [
+const NAV: ReadonlyArray<{ to: string; label: string; exact?: boolean }> = [
   { to: "/admin", label: "Dashboard", exact: true },
   { to: "/admin/projects", label: "Projects" },
   { to: "/admin/updates", label: "Field Updates" },
   { to: "/admin/leads", label: "Leads" },
   { to: "/admin/investors", label: "Investors" },
-] as const;
+];
 
 export function AdminShell({ children }: { children: ReactNode }) {
   const router = useRouter();
