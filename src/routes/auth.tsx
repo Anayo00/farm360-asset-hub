@@ -47,6 +47,8 @@ function Auth() {
         });
         if (error) throw error;
       }
+      // Try to claim admin if no admin exists yet (first operator bootstrap).
+      await supabase.rpc("claim_first_admin");
       navigate({ to: "/admin" });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Authentication failed");
