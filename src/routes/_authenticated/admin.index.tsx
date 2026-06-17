@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { supabase } from "@/integrations/supabase/client";
 import { formatNumber } from "@/lib/format";
@@ -37,6 +38,20 @@ const dashQuery = {
 
 function Dashboard() {
   const { data } = useSuspenseQuery(dashQuery);
+  const qc = useQueryClient();
+
+  useEffect(() => {
+    const invalidate = () => qc.invalidateQueries({ queryKey: ["admin-dash"] });
+    const ch = supabase
+      .channel("admin-dash-rt")
+      .on("postgres_changes", { event: "*", schema: "public", table: "projects" }, invalidate)
+      .on("postgres_changes", { event: "*", schema: "public", table: "leads" }, invalidate)
+      .on("postgres_changes", { event: "*", schema: "public", table: "project_updates" }, invalidate)
+      .on("postgres_changes", { event: "*", schema: "public", table: "media" }, invalidate)
+      .subscribe();
+    return () => { supabase.removeChannel(ch); };
+  }, [qc]);
+
   const cards = [
     ["Total Projects", formatNumber(data.totalProjects)],
     ["Acres Under Management", `${formatNumber(data.totalAcres)} ac`],
