@@ -36,7 +36,7 @@ const projectsQuery = {
 function Projects() {
   const { data: projects } = useSuspenseQuery(projectsQuery);
   const totalAcres = projects.reduce((sum, p) => sum + (p.size_acres ?? 0), 0);
-  const activeCount = projects.filter((p) => p.status !== "planned").length;
+  const activeCount = projects.filter((p) => p.status !== "planning").length;
   const avgProgress = projects.length ? Math.round(projects.reduce((s, p) => s + (p.progress ?? 0), 0) / projects.length) : 0;
 
   return (
