@@ -2,6 +2,7 @@ import { Link, useRouter } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { DomainStatusBanner } from "./DomainStatusBanner";
 
 const NAV: ReadonlyArray<{ to: string; label: string; exact?: boolean }> = [
   { to: "/admin", label: "Dashboard", exact: true },
@@ -12,6 +13,7 @@ const NAV: ReadonlyArray<{ to: string; label: string; exact?: boolean }> = [
   { to: "/admin/investors", label: "Investors" },
   { to: "/admin/reports", label: "Reports" },
   { to: "/admin/audit", label: "Audit Log" },
+  { to: "/admin/domain", label: "Domain" },
 ];
 
 export function AdminShell({ children }: { children: ReactNode }) {
@@ -29,6 +31,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-bone/30">
+      <DomainStatusBanner />
       <header className="border-b border-rule bg-background">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-6">
           <div className="flex items-center gap-3">

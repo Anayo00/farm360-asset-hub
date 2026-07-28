@@ -43,8 +43,10 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-2 text-sm">
               <li><Link to="/projects" className="text-bone/80 hover:text-gold">Projects</Link></li>
               <li><Link to="/investment-model" className="text-bone/80 hover:text-gold">Investment Model</Link></li>
+              <li><Link to="/investors" className="text-bone/80 hover:text-gold">Investor Relations</Link></li>
               <li><Link to="/insights" className="text-bone/80 hover:text-gold">Insights & Reports</Link></li>
               <li><Link to="/media" className="text-bone/80 hover:text-gold">Media Center</Link></li>
+              <li><Link to="/brand" className="text-bone/80 hover:text-gold">Brand Guide</Link></li>
             </ul>
           </div>
 

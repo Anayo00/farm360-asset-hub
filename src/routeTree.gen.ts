@@ -12,9 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as MediaRouteImport } from './routes/media'
+import { Route as InvestorsRouteImport } from './routes/investors'
 import { Route as InvestmentModelRouteImport } from './routes/investment-model'
 import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as BrandRouteImport } from './routes/brand'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
@@ -28,6 +30,7 @@ import { Route as AuthenticatedAdminProjectsRouteImport } from './routes/_authen
 import { Route as AuthenticatedAdminMediaRouteImport } from './routes/_authenticated/admin.media'
 import { Route as AuthenticatedAdminLeadsRouteImport } from './routes/_authenticated/admin.leads'
 import { Route as AuthenticatedAdminInvestorsRouteImport } from './routes/_authenticated/admin.investors'
+import { Route as AuthenticatedAdminDomainRouteImport } from './routes/_authenticated/admin.domain'
 import { Route as AuthenticatedAdminAuditRouteImport } from './routes/_authenticated/admin.audit'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -45,6 +48,11 @@ const MediaRoute = MediaRouteImport.update({
   path: '/media',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InvestorsRoute = InvestorsRouteImport.update({
+  id: '/investors',
+  path: '/investors',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InvestmentModelRoute = InvestmentModelRouteImport.update({
   id: '/investment-model',
   path: '/investment-model',
@@ -58,6 +66,11 @@ const InsightsRoute = InsightsRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrandRoute = BrandRouteImport.update({
+  id: '/brand',
+  path: '/brand',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -128,6 +141,12 @@ const AuthenticatedAdminInvestorsRoute =
     path: '/admin/investors',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdminDomainRoute =
+  AuthenticatedAdminDomainRouteImport.update({
+    id: '/admin/domain',
+    path: '/admin/domain',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminAuditRoute = AuthenticatedAdminAuditRouteImport.update({
   id: '/admin/audit',
   path: '/admin/audit',
@@ -138,15 +157,18 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/brand': typeof BrandRoute
   '/contact': typeof ContactRoute
   '/insights': typeof InsightsRouteWithChildren
   '/investment-model': typeof InvestmentModelRoute
+  '/investors': typeof InvestorsRoute
   '/media': typeof MediaRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/insights/farmland-returns': typeof InsightsFarmlandReturnsRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
+  '/admin/domain': typeof AuthenticatedAdminDomainRoute
   '/admin/investors': typeof AuthenticatedAdminInvestorsRoute
   '/admin/leads': typeof AuthenticatedAdminLeadsRoute
   '/admin/media': typeof AuthenticatedAdminMediaRoute
@@ -159,15 +181,18 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/brand': typeof BrandRoute
   '/contact': typeof ContactRoute
   '/insights': typeof InsightsRouteWithChildren
   '/investment-model': typeof InvestmentModelRoute
+  '/investors': typeof InvestorsRoute
   '/media': typeof MediaRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/insights/farmland-returns': typeof InsightsFarmlandReturnsRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
+  '/admin/domain': typeof AuthenticatedAdminDomainRoute
   '/admin/investors': typeof AuthenticatedAdminInvestorsRoute
   '/admin/leads': typeof AuthenticatedAdminLeadsRoute
   '/admin/media': typeof AuthenticatedAdminMediaRoute
@@ -182,15 +207,18 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/brand': typeof BrandRoute
   '/contact': typeof ContactRoute
   '/insights': typeof InsightsRouteWithChildren
   '/investment-model': typeof InvestmentModelRoute
+  '/investors': typeof InvestorsRoute
   '/media': typeof MediaRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/insights/farmland-returns': typeof InsightsFarmlandReturnsRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/_authenticated/admin/audit': typeof AuthenticatedAdminAuditRoute
+  '/_authenticated/admin/domain': typeof AuthenticatedAdminDomainRoute
   '/_authenticated/admin/investors': typeof AuthenticatedAdminInvestorsRoute
   '/_authenticated/admin/leads': typeof AuthenticatedAdminLeadsRoute
   '/_authenticated/admin/media': typeof AuthenticatedAdminMediaRoute
@@ -205,15 +233,18 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/auth'
+    | '/brand'
     | '/contact'
     | '/insights'
     | '/investment-model'
+    | '/investors'
     | '/media'
     | '/projects'
     | '/sitemap.xml'
     | '/insights/farmland-returns'
     | '/projects/$slug'
     | '/admin/audit'
+    | '/admin/domain'
     | '/admin/investors'
     | '/admin/leads'
     | '/admin/media'
@@ -226,15 +257,18 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/auth'
+    | '/brand'
     | '/contact'
     | '/insights'
     | '/investment-model'
+    | '/investors'
     | '/media'
     | '/projects'
     | '/sitemap.xml'
     | '/insights/farmland-returns'
     | '/projects/$slug'
     | '/admin/audit'
+    | '/admin/domain'
     | '/admin/investors'
     | '/admin/leads'
     | '/admin/media'
@@ -248,15 +282,18 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/about'
     | '/auth'
+    | '/brand'
     | '/contact'
     | '/insights'
     | '/investment-model'
+    | '/investors'
     | '/media'
     | '/projects'
     | '/sitemap.xml'
     | '/insights/farmland-returns'
     | '/projects/$slug'
     | '/_authenticated/admin/audit'
+    | '/_authenticated/admin/domain'
     | '/_authenticated/admin/investors'
     | '/_authenticated/admin/leads'
     | '/_authenticated/admin/media'
@@ -271,9 +308,11 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
+  BrandRoute: typeof BrandRoute
   ContactRoute: typeof ContactRoute
   InsightsRoute: typeof InsightsRouteWithChildren
   InvestmentModelRoute: typeof InvestmentModelRoute
+  InvestorsRoute: typeof InvestorsRoute
   MediaRoute: typeof MediaRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -302,6 +341,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MediaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/investors': {
+      id: '/investors'
+      path: '/investors'
+      fullPath: '/investors'
+      preLoaderRoute: typeof InvestorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/investment-model': {
       id: '/investment-model'
       path: '/investment-model'
@@ -321,6 +367,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brand': {
+      id: '/brand'
+      path: '/brand'
+      fullPath: '/brand'
+      preLoaderRoute: typeof BrandRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -414,6 +467,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminInvestorsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/domain': {
+      id: '/_authenticated/admin/domain'
+      path: '/admin/domain'
+      fullPath: '/admin/domain'
+      preLoaderRoute: typeof AuthenticatedAdminDomainRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/audit': {
       id: '/_authenticated/admin/audit'
       path: '/admin/audit'
@@ -426,6 +486,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminAuditRoute: typeof AuthenticatedAdminAuditRoute
+  AuthenticatedAdminDomainRoute: typeof AuthenticatedAdminDomainRoute
   AuthenticatedAdminInvestorsRoute: typeof AuthenticatedAdminInvestorsRoute
   AuthenticatedAdminLeadsRoute: typeof AuthenticatedAdminLeadsRoute
   AuthenticatedAdminMediaRoute: typeof AuthenticatedAdminMediaRoute
@@ -437,6 +498,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminAuditRoute: AuthenticatedAdminAuditRoute,
+  AuthenticatedAdminDomainRoute: AuthenticatedAdminDomainRoute,
   AuthenticatedAdminInvestorsRoute: AuthenticatedAdminInvestorsRoute,
   AuthenticatedAdminLeadsRoute: AuthenticatedAdminLeadsRoute,
   AuthenticatedAdminMediaRoute: AuthenticatedAdminMediaRoute,
@@ -478,9 +540,11 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
+  BrandRoute: BrandRoute,
   ContactRoute: ContactRoute,
   InsightsRoute: InsightsRouteWithChildren,
   InvestmentModelRoute: InvestmentModelRoute,
+  InvestorsRoute: InvestorsRoute,
   MediaRoute: MediaRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

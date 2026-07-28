@@ -355,6 +355,56 @@ function Home() {
         </p>
       </section>
 
+      {/* ============ INSIGHTS HUB TEASER ============ */}
+      <section className="px-4 pb-16 md:px-8">
+        <div className="mx-auto max-w-[1400px] overflow-hidden rounded-3xl border border-rule bg-white">
+          <div className="grid gap-0 lg:grid-cols-12">
+            <div className="relative flex flex-col justify-between bg-forest-deep p-10 text-white sm:p-14 lg:col-span-5">
+              <div className="absolute -right-24 top-0 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
+              <div className="relative">
+                <p className="eyebrow !text-gold">Insights Hub</p>
+                <h2 className="mt-6 font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+                  Research, portfolio briefs, and quarterly reporting.
+                </h2>
+                <p className="mt-4 text-sm leading-relaxed text-white/70">
+                  A running record of how we underwrite land, deploy capital, and
+                  report to allocators — published openly.
+                </p>
+              </div>
+              <Link
+                to="/insights"
+                className="relative mt-10 inline-flex h-12 w-fit items-center rounded-full bg-gold px-6 font-mono text-[11px] uppercase tracking-[0.18em] text-forest-deep transition-transform hover:-translate-y-0.5"
+              >
+                Enter the Hub →
+              </Link>
+            </div>
+            <div className="grid gap-px bg-rule lg:col-span-7 lg:grid-cols-2">
+              {[
+                { tag: "Research", t: "Farmland returns across African macro cycles", d: "How structured farmland has performed vs. commodity beta since 2012." },
+                { tag: "Framework", t: "Valuing land, systems, and infrastructure", d: "Our three-layer NAV methodology for productive assets." },
+                { tag: "Reporting", t: "Q3 portfolio letter — sample", d: "Attribution, cash yield, and pipeline detail from the previous vintage." },
+                { tag: "Note", t: "Water rights in dryland cropping", d: "Regional risk framework applied across our irrigation assets." },
+              ].map((c) => (
+                <Link
+                  key={c.t}
+                  to="/insights"
+                  className="group flex flex-col gap-3 bg-white p-8 transition-colors hover:bg-bone/60"
+                >
+                  <span className="inline-flex w-fit rounded-full bg-forest-soft px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-forest">
+                    {c.tag}
+                  </span>
+                  <h3 className="font-display text-lg font-semibold leading-snug text-ink">{c.t}</h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">{c.d}</p>
+                  <span className="mt-auto pt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-forest transition-transform group-hover:translate-x-1">
+                    Read →
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ============ CTA BLOCK ============ */}
       <section className="px-4 pb-16 md:px-8">
         <div className="mx-auto grid max-w-[1400px] gap-4 sm:grid-cols-3">
