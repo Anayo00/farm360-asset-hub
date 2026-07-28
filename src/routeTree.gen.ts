@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as MediaRouteImport } from './routes/media'
 import { Route as InvestorsRouteImport } from './routes/investors'
@@ -36,6 +37,11 @@ import { Route as AuthenticatedAdminAuditRouteImport } from './routes/_authentic
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RssDotxmlRoute = RssDotxmlRouteImport.update({
+  id: '/rss.xml',
+  path: '/rss.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsRoute = ProjectsRouteImport.update({
@@ -164,6 +170,7 @@ export interface FileRoutesByFullPath {
   '/investors': typeof InvestorsRoute
   '/media': typeof MediaRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/insights/farmland-returns': typeof InsightsFarmlandReturnsRoute
   '/projects/$slug': typeof ProjectsSlugRoute
@@ -188,6 +195,7 @@ export interface FileRoutesByTo {
   '/investors': typeof InvestorsRoute
   '/media': typeof MediaRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/insights/farmland-returns': typeof InsightsFarmlandReturnsRoute
   '/projects/$slug': typeof ProjectsSlugRoute
@@ -214,6 +222,7 @@ export interface FileRoutesById {
   '/investors': typeof InvestorsRoute
   '/media': typeof MediaRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/insights/farmland-returns': typeof InsightsFarmlandReturnsRoute
   '/projects/$slug': typeof ProjectsSlugRoute
@@ -240,6 +249,7 @@ export interface FileRouteTypes {
     | '/investors'
     | '/media'
     | '/projects'
+    | '/rss.xml'
     | '/sitemap.xml'
     | '/insights/farmland-returns'
     | '/projects/$slug'
@@ -264,6 +274,7 @@ export interface FileRouteTypes {
     | '/investors'
     | '/media'
     | '/projects'
+    | '/rss.xml'
     | '/sitemap.xml'
     | '/insights/farmland-returns'
     | '/projects/$slug'
@@ -289,6 +300,7 @@ export interface FileRouteTypes {
     | '/investors'
     | '/media'
     | '/projects'
+    | '/rss.xml'
     | '/sitemap.xml'
     | '/insights/farmland-returns'
     | '/projects/$slug'
@@ -315,6 +327,7 @@ export interface RootRouteChildren {
   InvestorsRoute: typeof InvestorsRoute
   MediaRoute: typeof MediaRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
+  RssDotxmlRoute: typeof RssDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
@@ -325,6 +338,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rss.xml': {
+      id: '/rss.xml'
+      path: '/rss.xml'
+      fullPath: '/rss.xml'
+      preLoaderRoute: typeof RssDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects': {
@@ -547,6 +567,7 @@ const rootRouteChildren: RootRouteChildren = {
   InvestorsRoute: InvestorsRoute,
   MediaRoute: MediaRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
+  RssDotxmlRoute: RssDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport

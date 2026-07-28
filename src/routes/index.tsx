@@ -33,7 +33,7 @@ export const Route = createFileRoute("/")({
 const homeQuery = {
   queryKey: ["home"],
   queryFn: async () => {
-    const [projects, updates, reports, totals] = await Promise.all([
+    const [projects, updates, reports, totals, insights, latestReports] = await Promise.all([
       supabase
         .from("projects")
         .select("id,name,slug,location,size_acres,status,progress,cover_image_url,hero_metric_label,hero_metric_value")
@@ -45,6 +45,18 @@ const homeQuery = {
         .gte("update_date", new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)),
       supabase.from("reports").select("id"),
       supabase.from("projects").select("size_acres,status"),
+      supabase
+        .from("insights")
+        .select("id,title,slug,excerpt,category,published_at,cover_image_url")
+        .eq("is_published", true)
+        .order("published_at", { ascending: false })
+        .limit(3),
+      supabase
+        .from("reports")
+        .select("id,title,summary,period_label,published_at,pdf_url")
+        .eq("is_public", true)
+        .order("published_at", { ascending: false })
+        .limit(1),
     ]);
     const all = totals.data ?? [];
     return {
@@ -54,9 +66,12 @@ const homeQuery = {
       totalAcres: all.reduce((s, p) => s + Number(p.size_acres || 0), 0),
       activeProjects: all.filter((p) => p.status === "active" || p.status === "mature").length,
       operationalSites: all.filter((p) => p.status === "active" || p.status === "mature").length,
+      insights: insights.data ?? [],
+      latestReport: latestReports.data?.[0] ?? null,
     };
   },
 };
+
 
 function Home() {
   const { data } = useSuspenseQuery(homeQuery);
@@ -355,55 +370,126 @@ function Home() {
         </p>
       </section>
 
-      {/* ============ INSIGHTS HUB TEASER ============ */}
+      {/* ============ INSIGHTS & REPORTS ============ */}
       <section className="px-4 pb-16 md:px-8">
-        <div className="mx-auto max-w-[1400px] overflow-hidden rounded-3xl border border-rule bg-white">
-          <div className="grid gap-0 lg:grid-cols-12">
-            <div className="relative flex flex-col justify-between bg-forest-deep p-10 text-white sm:p-14 lg:col-span-5">
-              <div className="absolute -right-24 top-0 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
-              <div className="relative">
-                <p className="eyebrow !text-gold">Insights Hub</p>
-                <h2 className="mt-6 font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-                  Research, portfolio briefs, and quarterly reporting.
-                </h2>
-                <p className="mt-4 text-sm leading-relaxed text-white/70">
-                  A running record of how we underwrite land, deploy capital, and
-                  report to allocators — published openly.
-                </p>
-              </div>
+        <div className="mx-auto max-w-[1400px]">
+          {/* Header rail */}
+          <div className="flex flex-col gap-6 pb-8 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="eyebrow">Insights &amp; Reports</p>
+              <h2 className="mt-3 max-w-2xl font-display text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
+                Research, portfolio briefs, and quarterly reporting.
+              </h2>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                A running record of how we underwrite land, deploy capital, and
+                report to allocators — published openly.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
               <Link
                 to="/insights"
-                className="relative mt-10 inline-flex h-12 w-fit items-center rounded-full bg-gold px-6 font-mono text-[11px] uppercase tracking-[0.18em] text-forest-deep transition-transform hover:-translate-y-0.5"
+                className="inline-flex h-11 items-center rounded-full bg-forest px-6 font-mono text-[11px] uppercase tracking-[0.18em] text-white transition-transform hover:-translate-y-0.5"
               >
                 Enter the Hub →
               </Link>
+              <a
+                href="/rss.xml"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex h-11 items-center gap-2 rounded-full border border-rule bg-white px-5 font-mono text-[11px] uppercase tracking-[0.18em] text-forest-deep transition-colors hover:border-gold hover:text-forest"
+                aria-label="Subscribe to Farm 360 RSS feed"
+              >
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true">
+                  <path d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z" />
+                </svg>
+                Subscribe · RSS
+              </a>
             </div>
-            <div className="grid gap-px bg-rule lg:col-span-7 lg:grid-cols-2">
-              {[
-                { tag: "Research", t: "Farmland returns across African macro cycles", d: "How structured farmland has performed vs. commodity beta since 2012." },
-                { tag: "Framework", t: "Valuing land, systems, and infrastructure", d: "Our three-layer NAV methodology for productive assets." },
-                { tag: "Reporting", t: "Q3 portfolio letter — sample", d: "Attribution, cash yield, and pipeline detail from the previous vintage." },
-                { tag: "Note", t: "Water rights in dryland cropping", d: "Regional risk framework applied across our irrigation assets." },
-              ].map((c) => (
+          </div>
+
+          <div className="grid gap-4 lg:grid-cols-12">
+            {/* Featured report — spans wide */}
+            <Link
+              to="/insights"
+              className="group relative flex min-h-[320px] flex-col justify-between overflow-hidden rounded-3xl bg-forest-deep p-10 text-white transition-transform hover:-translate-y-1 sm:p-12 lg:col-span-7"
+            >
+              <div className="absolute -right-28 -top-20 h-80 w-80 rounded-full bg-gold/15 blur-3xl" />
+              <div className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-sage/20 blur-3xl" />
+              <div className="relative">
+                <span className="inline-flex items-center gap-2 rounded-full bg-gold/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
+                  <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+                  {data.latestReport?.period_label ?? "Featured Report"}
+                </span>
+                <h3 className="mt-6 max-w-xl font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
+                  {data.latestReport?.title ?? "Portfolio letter — quarterly attribution & pipeline."}
+                </h3>
+                <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/70">
+                  {data.latestReport?.summary ??
+                    "Attribution, cash yield, and pipeline detail across active vintages, published for institutional readers."}
+                </p>
+              </div>
+              <div className="relative mt-10 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">
+                <span className="text-gold">Read the letter →</span>
+                {data.latestReport?.published_at ? (
+                  <span>
+                    {new Date(String(data.latestReport.published_at)).toLocaleDateString("en-US", {
+                      month: "short",
+                      year: "numeric",
+                    })}
+                  </span>
+                ) : null}
+              </div>
+            </Link>
+
+            {/* Insight cards stack */}
+            <div className="grid gap-4 lg:col-span-5">
+              {(data.insights.length > 0
+                ? data.insights
+                : [
+                    { id: "s1", title: "Farmland returns across African macro cycles", excerpt: "How structured farmland has performed vs. commodity beta since 2012.", category: "Research", published_at: null, cover_image_url: null, slug: "" },
+                    { id: "s2", title: "Valuing land, systems, and infrastructure", excerpt: "Our three-layer NAV methodology for productive assets.", category: "Framework", published_at: null, cover_image_url: null, slug: "" },
+                    { id: "s3", title: "Water rights in dryland cropping", excerpt: "Regional risk framework applied across irrigation assets.", category: "Note", published_at: null, cover_image_url: null, slug: "" },
+                  ]
+              ).map((c) => (
                 <Link
-                  key={c.t}
+                  key={c.id}
                   to="/insights"
-                  className="group flex flex-col gap-3 bg-white p-8 transition-colors hover:bg-bone/60"
+                  className="group flex items-stretch gap-5 overflow-hidden rounded-2xl border border-rule bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-forest/60 hover:shadow-lg"
                 >
-                  <span className="inline-flex w-fit rounded-full bg-forest-soft px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-forest">
-                    {c.tag}
-                  </span>
-                  <h3 className="font-display text-lg font-semibold leading-snug text-ink">{c.t}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{c.d}</p>
-                  <span className="mt-auto pt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-forest transition-transform group-hover:translate-x-1">
-                    Read →
-                  </span>
+                  <div className="relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-xl bg-forest-soft sm:h-28 sm:w-28">
+                    {c.cover_image_url ? (
+                      <img
+                        src={c.cover_image_url}
+                        alt=""
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-forest to-forest-deep">
+                        <span className="font-display text-2xl font-bold text-gold/90">F360</span>
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <span className="inline-flex w-fit rounded-full bg-forest-soft px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-forest">
+                      {c.category ?? "Insight"}
+                    </span>
+                    <h4 className="mt-2 line-clamp-2 font-display text-base font-semibold leading-snug text-ink group-hover:text-forest">
+                      {c.title}
+                    </h4>
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                      {c.excerpt ?? ""}
+                    </p>
+                    <span className="mt-auto pt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-forest transition-transform group-hover:translate-x-1">
+                      Read →
+                    </span>
+                  </div>
                 </Link>
               ))}
             </div>
           </div>
         </div>
       </section>
+
 
       {/* ============ CTA BLOCK ============ */}
       <section className="px-4 pb-16 md:px-8">
