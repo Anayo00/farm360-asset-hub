@@ -33,7 +33,7 @@ export const Route = createFileRoute("/")({
 const homeQuery = {
   queryKey: ["home"],
   queryFn: async () => {
-    const [projects, updates, reports, totals] = await Promise.all([
+    const [projects, updates, reports, totals, insights, latestReports] = await Promise.all([
       supabase
         .from("projects")
         .select("id,name,slug,location,size_acres,status,progress,cover_image_url,hero_metric_label,hero_metric_value")
@@ -45,6 +45,18 @@ const homeQuery = {
         .gte("update_date", new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)),
       supabase.from("reports").select("id"),
       supabase.from("projects").select("size_acres,status"),
+      supabase
+        .from("insights")
+        .select("id,title,slug,excerpt,category,published_at,cover_image_url")
+        .eq("is_published", true)
+        .order("published_at", { ascending: false })
+        .limit(3),
+      supabase
+        .from("reports")
+        .select("id,title,summary,period_label,published_at,pdf_url")
+        .eq("is_public", true)
+        .order("published_at", { ascending: false })
+        .limit(1),
     ]);
     const all = totals.data ?? [];
     return {
@@ -54,9 +66,12 @@ const homeQuery = {
       totalAcres: all.reduce((s, p) => s + Number(p.size_acres || 0), 0),
       activeProjects: all.filter((p) => p.status === "active" || p.status === "mature").length,
       operationalSites: all.filter((p) => p.status === "active" || p.status === "mature").length,
+      insights: insights.data ?? [],
+      latestReport: latestReports.data?.[0] ?? null,
     };
   },
 };
+
 
 function Home() {
   const { data } = useSuspenseQuery(homeQuery);
