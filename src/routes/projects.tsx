@@ -17,7 +17,7 @@ export const Route = createFileRoute("/projects")({
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(projectsQuery),
   component: Projects,
-  errorComponent: ({ error }) => <SiteLayout><div className="p-12">Failed to load: {error.message}</div></SiteLayout>,
+  errorComponent: ({ error }) => <SiteLayout><div className="p-12">Failed to load: {error instanceof Error ? error.message : String(error)}</div></SiteLayout>,
   notFoundComponent: () => <SiteLayout><div className="p-12">Not found.</div></SiteLayout>,
 });
 

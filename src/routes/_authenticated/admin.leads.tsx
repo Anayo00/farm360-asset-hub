@@ -9,7 +9,7 @@ import { logAudit } from "@/lib/audit";
 export const Route = createFileRoute("/_authenticated/admin/leads")({
   loader: ({ context }) => context.queryClient.ensureQueryData(q),
   component: AdminLeads,
-  errorComponent: ({ error }) => <AdminShell><div>Failed: {error.message}</div></AdminShell>,
+  errorComponent: ({ error }) => <AdminShell><div>Failed: {error instanceof Error ? error.message : String(error)}</div></AdminShell>,
   notFoundComponent: () => <AdminShell><div>Not found.</div></AdminShell>,
 });
 

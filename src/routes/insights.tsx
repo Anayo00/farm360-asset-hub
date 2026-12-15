@@ -17,7 +17,7 @@ export const Route = createFileRoute("/insights")({
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(insightsQuery),
   component: Insights,
-  errorComponent: ({ error }) => <SiteLayout><div className="p-12">Failed: {error.message}</div></SiteLayout>,
+  errorComponent: ({ error }) => <SiteLayout><div className="p-12">Failed: {error instanceof Error ? error.message : String(error)}</div></SiteLayout>,
   notFoundComponent: () => <SiteLayout><div className="p-12">Not found.</div></SiteLayout>,
 });
 

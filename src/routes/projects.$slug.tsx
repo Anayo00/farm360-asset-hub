@@ -70,7 +70,7 @@ export const Route = createFileRoute("/projects/$slug")({
     };
   },
   component: ProjectDetail,
-  errorComponent: ({ error }) => <SiteLayout><div className="p-12">Failed to load: {error.message}</div></SiteLayout>,
+  errorComponent: ({ error }) => <SiteLayout><div className="p-12">Failed to load: {error instanceof Error ? error.message : String(error)}</div></SiteLayout>,
   notFoundComponent: () => (
     <SiteLayout>
       <div className="mx-auto max-w-3xl px-6 py-32 text-center">
